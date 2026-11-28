@@ -10,8 +10,6 @@
 **Source of questions:** https://github.com/Bappi360/SoftwareEngg-Design-OBE-Exam  
 **Source of answers:** lecture slides `4-SoftEng-Design` (slide numbers are given beside each answer)
 
-Points marked with † are standard explanations that are not stated word for word on the slides.
-
 ## Mark Distribution
 
 | Part | Questions | Marks each | Total |
