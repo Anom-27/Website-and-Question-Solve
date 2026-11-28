@@ -8,8 +8,11 @@
 **Topic:** Software Design, Architecture, Design Patterns, UI Design  
 **Full Marks:** 40 | **Time:** 1 hour  
 **Source of questions:** https://github.com/Bappi360/SoftwareEngg-Design-OBE-Exam  
-**Source of answers:** lecture slides `4-SoftEng-Design` (slide numbers are given beside each answer).
+**Source of answers:** lecture slides `4-SoftEng-Design` (slide numbers are given beside each answer)
 
+Points marked with † are standard explanations that are not stated word for word on the slides.
+
+## Mark Distribution
 
 | Part | Questions | Marks each | Total |
 |------|-----------|:----------:|:-----:|
@@ -18,15 +21,17 @@
 | C – Descriptive | 16–19 | 5 | 20 |
 | **Total** | | | **40** |
 
+The mapping of every question to a Course Outcome (CO) and a Bloom level is given in the last section.
+
 ---
 
-# Part A: Short questions (1 × 10 = 10)
+## Part A: Short questions (1 × 10 = 10)
 
 | No | Question | Answer | Slide |
 |----|----------|--------|:-----:|
 | 1 | Define software design. | Software design is a problem-solving process; in software, the input of the design process is the requirements. | 4 |
 | 2 | Which phase describes how software is organized into components? | **Architectural design** (also called high-level or top-level design). Detailed design describes the desired behavior of the components. | 6 |
-| 3 | Coupling is a measure of the ______ among components. | **Interdependence** | 12 |
+| 3 | Coupling is a measure of the \_\_\_\_\_\_ among components. | **Interdependence** | 12 |
 | 4 | Which metric counts the number of classes used by a class? | **CBO** (Coupling Between Object classes) | 17 |
 | 5 | Name two architectural styles. | Any two of: layered, event-based, Model–View–Controller (MVC), blackboard/repository, pipes and filters. | 35–39 |
 | 6 | In MVC, which component shows the model in the UI? | The **View** | 37 |
@@ -39,7 +44,7 @@
 
 ---
 
-# Part B: Brief answers (2 × 5 = 10)
+## Part B: Brief answers (2 × 5 = 10)
 
 ### Q11. What is cohesion? Why do we want high cohesion? `[2]`
 
@@ -49,7 +54,7 @@
 ### Q12. Why should we record the reason behind design decisions? `[2]`
 
 - **(1 mark)** The output of the design process is a set of models and artifacts that record the major decisions taken, along with an explanation of the rationale for each nontrivial decision. *(slide 8)*
-- **(1 mark)** By recording the rationale, the long-term maintainability of the software product is enhanced, because later developers can understand why a decision was made before changing it. *(slide 8)*
+- **(1 mark)** Recording the rationale enhances the long-term maintainability of the software product. *(slide 8)* Later developers can then understand why a decision was made before they change it.†
 
 ### Q13. What is the difference between Page Controller and Front Controller? `[2]`
 
@@ -68,7 +73,7 @@
 
 ### Q15. Name two UI interaction styles and describe each in one line. `[2]`
 
-Any two of the following (1 mark each, *slides 152–153*):
+Any two of the following, 1 mark each for the name with its one-line description *(slides 152–153)*:
 
 - **Question-answer:** The interaction is restricted to a single question-answer exchange between the user and the software.
 - **Direct manipulation:** Users interact with objects on the screen, often with a pointing device, which manipulates an object and invokes actions on it.
@@ -79,25 +84,23 @@ Any two of the following (1 mark each, *slides 152–153*):
 
 ---
 
-# Part C: Descriptive (5 × 4 = 20)
+## Part C: Descriptive (5 × 4 = 20)
 
 ### Q16. Explain low coupling and high cohesion with an example. Name one metric for each. `[5]`
 
-**Low coupling (1 mark).** Coupling is a measure of the interdependence among components. In a good design, components depend on each other as little as possible, so a change in one component spreads less to the others. *(slide 12)*
+**Low coupling (1 mark).** Coupling is a measure of the interdependence among components. *(slide 12)* In a good design, components depend on each other as little as possible, so a change in one component spreads less to the others.†
 
-**High cohesion (1 mark).** Cohesion is a measure of the strength of association of the elements within a component. In a good design, the elements of a component belong together and serve one purpose. *(slide 13)*
+**High cohesion (1 mark).** Cohesion is a measure of the strength of association of the elements within a component. *(slide 13)* In a good design, the elements of a component belong together and serve one purpose.†
 
 **Metrics (1 mark).**
 
 - Coupling: **CBO**, the number of classes used by a class (inheritance is typically not counted). *(slide 17)*
-- Cohesion: **LCOM2** = 1 − Σ(mai)/(m·a), where m is the number of methods, a the number of attributes and mai the number of methods that use attribute ai. The smaller the value, the better. *(slide 23)* (The original **LCOM** is also accepted.)
+- Cohesion: **LCOM2** = 1 − Σ(mai)/(m·a), where m is the number of methods, a the number of attributes and mai the number of methods that use attribute ai. The smaller the value, the better. *(slide 23)* The original **LCOM** is also accepted: LCOM = |P| − |Q| if |P| > |Q|, otherwise 0, where P is the set of method pairs that share no attributes and Q the set of method pairs that share at least one. *(slide 20)*
 
 **Example (2 marks).**
 
 - *Low coupling:* a `Controller` class that uses only a `Bell` and a `Light` object. It depends on just two other classes, so CBO(Controller) = 2. *(slides 18–19)*
-- *High cohesion:* a `Rectangle` class with attributes x, y, width and height and methods `draw()` and `calculateArea()`. Its methods work on the class's own attributes: m = 3, a = 4, Σmai = 2 + 2 + 3 + 3 = 10, so LCOM2 = 1 − 10/12 = 1/6 ≈ 0.17, close to 0, which means high cohesion. *(slides 24–26)*
-
----
+- *High cohesion:* a `Rectangle` class with attributes x, y, width and height and three methods: the constructor, `draw()` and `calculateArea()`. So m = 3 and a = 4. The attributes x and y are used by 2 methods each, and width and height by 3 methods each, so Σmai = 2 + 2 + 3 + 3 = 10 and LCOM2 = 1 − 10/12 = 1/6 ≈ 0.17. The value is close to 0, which means high cohesion. *(slides 24–26)*
 
 ### Q17. Explain the MVC style. What does each part do, and what are the benefits? `[5]`
 
@@ -118,8 +121,6 @@ In this way the UI is a combination of the view and the controller. *(slides 37,
 - The separation of presentation and model is described in the lecture as one of the most important design principles in software; it should be skipped only in very simple systems where the model has no real behavior. *(slide 104)*
 - The presentation can be changed without touching the model, and several views can show the same model.†
 
----
-
 ### Q18. Explain the Strategy pattern: its intent, structure and benefits. `[5]`
 
 **Intent (1 mark).** Define a family of algorithms, encapsulate each one, and make them interchangeable. Strategy lets the algorithm vary independently from the clients that use it. *(slide 48)*
@@ -130,7 +131,7 @@ In this way the UI is a combination of the view and the controller. *(slides 37,
 - **ConcreteStrategy** (e.g. `WalkingStrategy`, `CarStrategy`) implements the algorithm using the Strategy interface.
 - **Context** (e.g. `Navigator`) is configured with a ConcreteStrategy object, keeps a reference to a Strategy object and uses the Strategy interface to call the algorithm.
 
-**Benefits (2 marks, any two or three).** *(slide 51)*
+**Benefits (2 marks, 1 mark for each benefit, maximum two).** *(slide 51)*
 
 - Isolates the Context from the implementation details of an algorithm.
 - New strategies can be added without changing the Context.
@@ -139,19 +140,17 @@ In this way the UI is a combination of the view and the controller. *(slides 37,
 
 *(Liabilities, not required: a common interface for different algorithms may not be easy to specify, and strategies increase the number of objects.)*
 
----
-
-### Q19. `[5]`
+### Q19. Two-part question `[5]`
 
 **(a) Explain the Data Mapper pattern. Why does it keep objects and the database independent? `[3]`**
 
 - **What it is (1 mark):** A set of mappers moves data between objects and a database while keeping them independent of each other and of the mapper itself. It is also known as Repository or Data Access Object (DAO). *(slides 89–90)*
 - **Responsibility (1 mark):** The Data Mapper is a layer of software that separates the in-memory objects from the database. Its responsibility is to transfer data between the two and to isolate them from each other. *(slide 90)*
-- **Why independent (1 mark):** With Data Mapper, the in-memory objects do not even need to know that a database is present, so the domain model can change without depending on database details, and the database can change without rewriting the domain objects.† It fits well with the Domain Model pattern. *(slide 90)*
+- **Why independent (1 mark):** With Data Mapper, the in-memory objects do not even need to know that a database is present. *(slide 90)* So the domain model can change without depending on database details, and the database can change without rewriting the domain objects.† Data Mapper fits well with the Domain Model pattern. *(slide 90)*
 
 **(b) Explain any two UI design principles. `[2]`**
 
-Any two of the following (1 mark each, *slides 149–150*):
+Any two of the following, 1 mark each *(slides 149–150)*:
 
 - **Learnability:** The software should be easy to learn so that the user can start working rapidly.
 - **User familiarity:** The interface should use terms and concepts drawn from the experience of the people who will use the software.
@@ -163,15 +162,61 @@ Any two of the following (1 mark each, *slides 149–150*):
 
 ---
 
-## Mark summary
+## Mapping of Questions to Course Outcomes (CO) and Bloom Level
 
-| Question | Marks | Question | Marks |
-|----------|:-----:|----------|:-----:|
-| Q1–Q10 | 10 | Q16 | 5 |
-| Q11 | 2 | Q17 | 5 |
-| Q12 | 2 | Q18 | 5 |
-| Q13 | 2 | Q19(a) | 3 |
-| Q14 | 2 | Q19(b) | 2 |
-| Q15 | 2 | | |
-| **Part A + B** | **20** | **Part C** | **20** |
-| **Grand total** | | | **40** |
+The source question paper lists five Course Outcomes but does not map each question to one. The mapping below is proposed, based on the CO text in the source paper.
+
+### Course Outcomes (from the source question paper)
+
+| CO | Course Outcome |
+|----|----------------|
+| CO1 | Explain basic software design concepts (modularity, coupling, cohesion) and design metrics. |
+| CO2 | Describe software architecture and architectural styles such as MVC. |
+| CO3 | Explain the intent, structure and benefits of GoF design patterns. |
+| CO4 | Describe enterprise application patterns (Domain Model, Data Mapper, ORM, Page/Front Controller). |
+| CO5 | Explain UI design principles and interaction styles. |
+
+### Question mapping
+
+| Question | Topic | Marks | Bloom | CO |
+|----------|-------|:-----:|:-----:|:--:|
+| Q1 | Definition of software design | 1 | C1 | CO1 |
+| Q2 | Architectural vs detailed design | 1 | C1 | CO1 |
+| Q3 | Coupling | 1 | C1 | CO1 |
+| Q4 | CBO metric | 1 | C1 | CO1 |
+| Q5 | Architectural styles | 1 | C1 | CO2 |
+| Q6 | MVC view | 1 | C1 | CO2 |
+| Q7 | Singleton | 1 | C1 | CO3 |
+| Q8 | Strategy | 1 | C1 | CO3 |
+| Q9 | Data Mapper (other names) | 1 | C1 | CO4 |
+| Q10 | UI design principle | 1 | C1 | CO5 |
+| Q11 | Cohesion | 2 | C2 | CO1 |
+| Q12 | Recording design rationale | 2 | C2 | CO1 |
+| Q13 | Page Controller vs Front Controller | 2 | C2 | CO4 |
+| Q14 | Façade intent | 2 | C1 | CO3 |
+| Q15 | UI interaction styles | 2 | C2 | CO5 |
+| Q16 | Coupling, cohesion and metrics | 5 | C2 | CO1 |
+| Q17 | MVC | 5 | C2 | CO2 |
+| Q18 | Strategy | 5 | C2 | CO3 |
+| Q19(a) | Data Mapper | 3 | C2 | CO4 |
+| Q19(b) | UI design principles | 2 | C2 | CO5 |
+| **Total** | | **40** | | |
+
+### Marks per CO
+
+| CO | Questions | Marks |
+|----|-----------|:-----:|
+| CO1 | Q1–Q4, Q11, Q12, Q16 | 13 |
+| CO2 | Q5, Q6, Q17 | 7 |
+| CO3 | Q7, Q8, Q14, Q18 | 9 |
+| CO4 | Q9, Q13, Q19(a) | 6 |
+| CO5 | Q10, Q15, Q19(b) | 5 |
+| **Total** | | **40** |
+
+### Marks per Bloom level
+
+| Level | Marks | Percentage |
+|-------|:-----:|:----------:|
+| C1 – Knowledge | 12 | 30% |
+| C2 – Understanding | 28 | 70% |
+| **Total** | **40** | **100%** |
