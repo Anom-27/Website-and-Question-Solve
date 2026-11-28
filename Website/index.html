@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="UML Academy: learn software modeling with tutorials, interactive labs, quizzes and a glossary.">
+<title>UML Academy – Software Modeling Made Visual</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#app">Skip to content</a>
+<div class="shell">
+<aside class="sb" id="sb" aria-label="Course navigation">
+<button class="brand" data-go="home"><span class="mark">U</span><span><b>UML Academy</b><small>Software modeling</small></span></button>
+<button class="nl" data-go="home"><span>⌂</span>Home</button>
+<div class="lbl">Learning path</div><div id="mods"></div>
+<div class="lbl">Practice</div>
+<div class="tools"><button class="nl" data-go="quiz"><span>?</span>Quiz</button><button class="nl" data-go="cards"><span>▤</span>Flashcards</button><button class="nl" data-go="doctor"><span>✚</span>Diagram Doctor</button></div>
+<div class="lbl">Reference</div>
+<div class="tools"><button class="nl" data-go="cheat"><span>≡</span>Cheat sheet</button><button class="nl" data-go="glossary"><span>Aa</span>Glossary</button><button class="nl" data-go="preferences"><span>⚙</span>Preferences</button><button class="nl" data-go="about"><span>i</span>About</button></div>
+<div class="prog"><b id="pt">0%</b> complete<div class="bar"><i id="pb"></i></div><small id="pc"></small></div>
+</aside>
+<div class="col">
+<header class="top">
+<button class="ib menu" id="menu" aria-label="Open menu">☰</button>
+<div class="bc" id="bc"></div>
+<div class="sbox"><input id="q" type="search" placeholder="Search ( / )" aria-label="Search topics" autocomplete="off"><div class="res" id="res" hidden></div></div>
+<button class="ib" id="theme" aria-label="Switch light or dark theme">◐</button>
+</header>
+<main class="main" id="app" tabindex="-1"></main>
+<footer class="f">UML Academy · material based on Lethbridge &amp; Laganière, <i>Object-Oriented Software Engineering</i> (2005), and the course slides at <a href="http://www.cs.uoi.gr/~zarras/se.htm" target="_blank" rel="noopener">cs.uoi.gr/~zarras</a><div id="author"></div></footer>
+</div></div>
+<div class="bk" id="bk"></div>
+<script src="data.js"></script>
+<script src="extras.js"></script>
+<script src="pages.js"></script>
+<script src="profile.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
